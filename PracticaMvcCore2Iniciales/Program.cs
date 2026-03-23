@@ -1,22 +1,29 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Protocol.Core.Types;
+using PracticaMvcCore2Iniciales.Repositories;
 using PracticaMvcCore2Iniciales.Data;
 using PracticaMvcCore2Iniciales.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Add services to the container.
 builder.Services.AddControllersWithViews(options => options.EnableEndpointRouting = false).AddSessionStateTempDataProvider();
-builder.Services.AddSession();
 
+// Configuración de SQL Server
 string connectionString = builder.Configuration.GetConnectionString("SqlServer");
 builder.Services.AddDbContext<LibrosContext>(options => options.UseSqlServer(connectionString));
 
 
 // Registramos el Repository
-builder.Services.AddTransient<RepositoryLibros>();
+builder.Services.AddScoped<RepositoryLibros>();
 
+//Añadimos Session y memoria distribuida
+builder.Services.AddSession();
 builder.Services.AddDistributedMemoryCache();
+
+//Añadimos authentication
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultSignInScheme =
@@ -32,6 +39,7 @@ builder.Services.AddAuthentication(options =>
         config.AccessDeniedPath = "/Managed/ErrorAcceso";
     });
 
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -43,18 +51,20 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseRouting();
 
+//app.UseRouting();
+app.UseStaticFiles();
+
+app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
 app.UseSession();
 
+//app.MapStaticAssets();
 
-
-
-
-
+//app.MapControllerRoute(
+//    name: "default",
+//    pattern: "{controller=Home}/{action=Index}/{id?}")
+//    .WithStaticAssets();
 
 
 app.UseMvc(routes =>
@@ -63,5 +73,6 @@ app.UseMvc(routes =>
         name: "default",
         template: "{controller=Libros}/{action=Index}/{id?}");
 });
+
 
 app.Run();

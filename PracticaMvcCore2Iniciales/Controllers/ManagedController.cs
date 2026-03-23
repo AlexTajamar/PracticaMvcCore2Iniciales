@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using PracticaMvcCore2Iniciales.Extensions;
 using PracticaMvcCore2Iniciales.Filters;
 using PracticaMvcCore2Iniciales.Models;
 using PracticaMvcCore2Iniciales.Repositories;
@@ -16,10 +17,6 @@ namespace PreparacionExamenMvc2.Controllers
         {
             this.repo = repo;
         }
-        public IActionResult Index()
-        {
-            return View();
-        }
 
         public IActionResult Login()
         {
@@ -29,6 +26,8 @@ namespace PreparacionExamenMvc2.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(string email, string password)
         {
+            List<int> carrito = HttpContext.Session.GetObject<List<int>>("CARRITO");
+
             var usuario = await repo.GetUsuariosAsync();
             var user = usuario.FirstOrDefault(u => u.Email == email && u.Pass == password);
 
@@ -37,11 +36,6 @@ namespace PreparacionExamenMvc2.Controllers
                 ViewData["MENSAJE"] = "Credenciales incorrectas";
                 return View();
             }
-
-            HttpContext.Session.SetInt32("idUsuario", user.IdUsuario);
-            HttpContext.Session.SetString("Nombre", user.Nombre);
-            HttpContext.Session.SetString("Email", user.Email);
-
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Nombre),
@@ -53,12 +47,21 @@ namespace PreparacionExamenMvc2.Controllers
             var principal = new ClaimsPrincipal(identity);
 
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            string controller = "Libros";
+            string action = "Index";
 
-            return RedirectToAction("Index", "Libros");
+            if (TempData["controller"] != null && TempData["action"] != null)
+            {
+                controller = TempData["controller"].ToString();
+                action = TempData["action"].ToString();
+            }
+
+            return RedirectToAction(action, controller);
         }
 
         public async Task<IActionResult> Logout()
         {
+            HttpContext.Session.Remove("CARRITO");
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Index", "Libros");
         }
@@ -66,23 +69,18 @@ namespace PreparacionExamenMvc2.Controllers
         [AuthorizeLibros]
         public async Task<IActionResult> PerfilUsuario()
         {
-            var idUsuarioClaim = User.FindFirst(ClaimTypes.NameIdentifier);
-            if (idUsuarioClaim == null)
-            {
-                return RedirectToAction("Login");
-            }
-
-            int idUsuario = int.Parse(idUsuarioClaim.Value);
-            Usuarios cliente = await repo.FindUsuarioByIdAsync(idUsuario);
-            if (cliente == null)
-            {
-                return RedirectToAction("Login");
-            }
-
-            List<VistaPedidos> compras = await repo.GetComprasByUsuarioAsync(idUsuario);
-            ViewBag.Compras = compras;
-
+            var idClienteClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            int idCliente = int.Parse(idClienteClaim.Value);
+            Usuarios cliente = await repo.FindUsuarioByIdAsync(idCliente);
             return View(cliente);
+        }
+
+        public async Task<IActionResult> ComprasCliente()
+        {
+            var idUsuarioClaim = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
+            List<VistaPedidos> pedidos = await this.repo.GetPedidosCliente(idUsuarioClaim);
+
+            return View(pedidos);
         }
     }
 }

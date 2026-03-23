@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PracticaMvcCore2Iniciales.Data;
 using PracticaMvcCore2Iniciales.Models;
+using System.Security.Claims;
 
 namespace PracticaMvcCore2Iniciales.Repositories
 {
@@ -83,14 +84,15 @@ namespace PracticaMvcCore2Iniciales.Repositories
 
         public async Task ComprarProducto(Pedido pedido)
         {
+            
             context.Pedidos.Add(pedido);
             await context.SaveChangesAsync();
         }
 
-        public async Task<List<VistaPedidos>> GetPedidosCliente(int idusuario)
+        public async Task<List<VistaPedidos>>GetPedidosCliente(int user)
         {
-
-            return await context.VistaPedidos.Where(c => c.IdUsuario == idusuario).ToListAsync();
+           
+            return await context.VistaPedidos.Where(c => c.IdUsuario == user).ToListAsync();
         }
     }
 }

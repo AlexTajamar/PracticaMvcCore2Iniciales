@@ -6,11 +6,8 @@
 }
 <h1>Carrito</h1>
 
-    @foreach (var producto in Model)
-    {
-        <input type="hidden" name="carrito[]" value="@producto.IdLibro" />
-    }
-  <a asp-action="Comprar">FINALIZAR COMPRA</a>
+ 
+  <a asp-action="Compra" asp-controller="Libros">FINALIZAR COMPRA</a>
 
 
 <div class="row">

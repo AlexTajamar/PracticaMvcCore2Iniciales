@@ -25,9 +25,19 @@
                         </li>
                         <li>@await Component.InvokeAsync("MenuCategorias")</li>
                         <partial name="_Carrito" />
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Managed" asp-action="PerfilUsuario">Perfil Usuario</a>
-                        </li>
+                   
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Managed" asp-action="PerfilUsuario">Perfil Usuario</a>
+                            </li>
+                            <li><a asp-action="Logout" asp-controller="Managed"class="btn btn-danger mt-3">Cerrar sesión</a></li>
+                        }
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+          
+                            <li><a asp-action="Login" asp-controller="Managed" class="btn btn-primary mt-3">Iniciar sesión</a></li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -35,6 +45,7 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+
             @RenderBody()
         </main>
     </div>

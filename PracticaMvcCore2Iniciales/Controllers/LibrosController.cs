@@ -82,9 +82,9 @@ namespace PracticaMvcCore2Iniciales.Controllers
                 return View(productos);
             }
         }
-        [HttpPost]
-             public async Task<IActionResult> Compra(List<int> carrito)
+             public async Task<IActionResult> Compra()
         {
+            List<int> carrito = HttpContext.Session.GetObject<List<int>>("CARRITO");
             var idUsuarioClaim = User.FindFirst(ClaimTypes.NameIdentifier);
             if (idUsuarioClaim == null)
             {
@@ -108,18 +108,14 @@ namespace PracticaMvcCore2Iniciales.Controllers
                     Cantidad = 1
                 };
 
+
+       
                 await repo.ComprarProducto(nuevaVenta);
-
             }
-            HttpContext.Session.Remove("CARRITO");
-            return RedirectToAction("PerfilUsuario", "Managed");
-        }
-        [AuthorizeLibros]
-        public async Task<IActionResult> ComprasCliente(int idcliente)
-        {
-            List<VistaPedidos> pedidos = await this.repo.GetPedidosCliente(idcliente);
 
-            return View(pedidos);
+            HttpContext.Session.Remove("CARRITO");
+            return RedirectToAction("ComprasCliente", "Managed");
         }
+    
     }
 }
