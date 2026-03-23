@@ -50,6 +50,12 @@ namespace PreparacionExamenMvc2.Controllers
             string controller = "Libros";
             string action = "Index";
 
+            if(carrito != null && carrito.Count > 0)
+            {
+                controller = "Managed";
+                action = "ComprasCliente";
+            }
+
             if (TempData["controller"] != null && TempData["action"] != null)
             {
                 controller = TempData["controller"].ToString();
