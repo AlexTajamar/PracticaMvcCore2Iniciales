@@ -38,12 +38,10 @@ namespace PreparacionExamenMvc2.Controllers
                 return View();
             }
 
-            // Guardar datos del usuario en la sesión
             HttpContext.Session.SetInt32("idUsuario", user.IdUsuario);
             HttpContext.Session.SetString("Nombre", user.Nombre);
             HttpContext.Session.SetString("Email", user.Email);
 
-            // Crear Claims
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Nombre),

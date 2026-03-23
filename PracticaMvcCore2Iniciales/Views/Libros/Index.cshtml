@@ -4,17 +4,17 @@
 <table class="table table-striped table-bordered">
     <thead>
         <tr>
+            <th>Imagen</th>
             <th>Autor</th>
             <th>Editorial</th>
-            <th></th>
-            <th></th>
+      
         </tr>
     </thead>
     <tbody>
         @foreach (var libro in Model)
         {
             <tr>
-                <td><img src="@libro.Portada" alt="@libro.Titulo" class="img-fluid" /></td>
+                <td><img src="~/images/@libro.Portada"/></td>
                 <td>@libro.Autor</td>
                 <td>@libro.Editorial</td>
                 <td>

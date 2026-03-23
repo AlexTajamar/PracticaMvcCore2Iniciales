@@ -82,14 +82,13 @@ namespace PracticaMvcCore2Iniciales.Controllers
                 return View(productos);
             }
         }
-
         [HttpPost]
              public async Task<IActionResult> Compra(List<int> carrito)
         {
             var idUsuarioClaim = User.FindFirst(ClaimTypes.NameIdentifier);
             if (idUsuarioClaim == null)
             {
-                return RedirectToAction("Login", "Managed");
+                return RedirectToAction("Login","Managed");
             }
             int idUsuario = int.Parse(idUsuarioClaim.Value);
 
