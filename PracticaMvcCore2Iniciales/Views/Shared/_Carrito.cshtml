@@ -1,0 +1,23 @@
+﻿@using PracticaMvcCore2Iniciales.Extensions
+
+@{
+    List<int> carrito = Context.Session.GetObject<List<int>>("CARRITO");
+    int productos = 0;
+    if (carrito != null)
+    {
+        productos = carrito.Count();
+    }
+}
+<li class="nav-item">
+    <span class="nav-link">
+        Carrito: @productos
+    </span>
+</li>
+@if (productos > 0)
+{
+    <li class="nav-item">
+        <a asp-controller="Libros" asp-action="Carrito" class="nav-link">
+            Carrito
+        </a>
+    </li>
+}

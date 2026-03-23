@@ -1,0 +1,35 @@
+﻿@model List<Libros>
+
+@{
+    ViewData["Title"] = "";
+    Generos genero = @ViewData["GENERO"] as Generos;
+}
+
+<h1>@genero.Nombre</h1>
+
+<div>
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card">
+                <div class="row-gap-sm-6">
+                    <h5>@item.Titulo</h5>
+                </div>
+                <div class="row-gap-sm-6">
+                    <a asp-controller="Libros"
+                       asp-action="DetailsLibro"
+                       asp-route-id="@item.IdLibro"
+                       class="btn btn-info">
+                        Detalles
+                    </a>
+                    <a asp-controller="Libros"
+                       asp-action="GuardarLibroCarrito"
+                       asp-route-idLibro="@item.IdLibro"
+                       class="btn btn-outline-primary">
+                        Comprar
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div></div>

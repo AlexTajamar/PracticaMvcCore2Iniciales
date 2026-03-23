@@ -1,0 +1,30 @@
+﻿@model List<Libros>
+
+@using System.Security.Claims
+
+<h1>Carrito</h1>
+
+<form method="post"asp-action="Compra" asp-controller="Libros">
+    @foreach (var producto in Model)
+    {
+        <input type="hidden" name="carrito[]" value="@producto.IdLibro" />
+    }
+
+    <button type="submit" class="btn btn-success">Finalizar Compra</button>
+</form>
+
+
+<div class="row">
+    @foreach (var producto in Model)
+    {
+        <div class="col-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@producto.Titulo</h5>
+                    <p class="card-text">Autor: @producto.Autor</p>
+                    <a asp-controller="Libros" asp-action="Carrito" asp-route-idEliminar="@producto.IdLibro" class="btn btn-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    }
+</div></div>

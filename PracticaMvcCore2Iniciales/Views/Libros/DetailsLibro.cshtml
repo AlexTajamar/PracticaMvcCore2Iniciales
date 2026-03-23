@@ -1,0 +1,28 @@
+﻿@model Libros
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <td>Titulo</td>
+            <td>Autor</td>
+            <td>Editorial</td>
+            <td>Precio</td>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Titulo</td>
+            <td>@Model.Autor</td>
+            <td>@Model.Editorial</td>
+            <td>@Model.Precio</td>
+            <td>
+                <a asp-controller="Libros"
+                   asp-action="Index"
+                   class="btn btn-info">
+                    Volver
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

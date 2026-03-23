@@ -1,0 +1,39 @@
+﻿@model List<Libros>
+
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Autor</th>
+            <th>Editorial</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var libro in Model)
+        {
+            <tr>
+                <td><img src="@libro.Portada" alt="@libro.Titulo" class="img-fluid" /></td>
+                <td>@libro.Autor</td>
+                <td>@libro.Editorial</td>
+                <td>
+                    <a asp-controller="Libros"
+                       asp-action="DetailsLibro"
+                       asp-route-id="@libro.IdLibro"
+                       class="btn btn-info">
+                        Detalles
+                    </a>
+                </td>
+                <td>
+                    <a asp-controller="Libros"
+                       asp-action="GuardarLibroCarrito"
+                       asp-route-idLibro="@libro.IdLibro"
+                       class="btn btn-outline-primary">
+                        Comprar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

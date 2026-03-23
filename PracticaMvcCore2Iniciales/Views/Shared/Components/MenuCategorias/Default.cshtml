@@ -1,0 +1,15 @@
+﻿@model List<Generos>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+        Generos
+    </a>
+    <ul class="dropdown-menu">
+        @foreach (Generos cat in Model)
+        {
+            <li>
+                <a class="dropdown-item" asp-controller="Libros" asp-action="LibrosCategoria" asp-route-idgenero="@cat.IdGenero">@cat.Nombre</a>
+            </li>
+        }
+    </ul>
+</li>
